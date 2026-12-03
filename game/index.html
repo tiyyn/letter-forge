@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letter Forge — a word game</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app" class="screen-title">
+  <header class="topbar">
+    <h1 class="logo">LETTER <span>FORGE</span></h1>
+    <div class="scorebox">
+      <div class="score-label">SCORE</div>
+      <div class="score-value" id="score">0</div>
+    </div>
+  </header>
+
+  <!-- Title / how-to-play screen -->
+  <section id="title-screen" class="panel">
+    <h2>Forge words from falling letters</h2>
+    <p class="tagline">The forge is hot and the tray is small. Drop letter tiles,
+      link them into real words, and fill every order before the tray overflows.</p>
+    <ol class="rules">
+      <li><b>Drop a tile.</b> Click a column (or press <kbd>1</kbd>–<kbd>6</kbd>) to drop the next letter into it.</li>
+      <li><b>Link a word.</b> Click tiles that touch side-by-side to build a word of 3 or more letters, then press <kbd>Enter</kbd> or the <b>FORGE</b> button.</li>
+      <li><b>Fill the orders.</b> A forged word vanishes, the tiles above fall to fill the gaps, and it scores points and stamps any order it matches. Fill all three orders to win the round.</li>
+      <li><b>Watch the heat.</b> Every few seconds the forge drops a tile on its own. If a column fills to the top, the tray overflows and the round ends.</li>
+    </ol>
+    <p class="twist"><b>The twist:</b> letters are your ore. Rare letters (Q, Z, J, X) are worth far more
+      — but they only help if you can forge them into a word before the tray fills up.</p>
+    <button id="start-btn" class="big-btn">START FORGING</button>
+    <p class="hint">Mouse and keyboard. No install, no network — everything runs in this page.</p>
+  </section>
+
+  <!-- Play screen -->
+  <section id="play-screen" class="panel hidden">
+    <div class="orders" id="orders"></div>
+    <div class="forge-row">
+      <div class="next-tile">
+        <div class="next-label">NEXT TILE</div>
+        <div class="next-tile-box" id="next-tile">A</div>
+        <div class="heat-label">FORGE HEAT</div>
+        <div class="heat-bar"><div class="heat-fill" id="heat-fill"></div></div>
+        <div class="heat-note" id="heat-note">next auto-drop in 14s</div>
+      </div>
+      <div class="tray-wrap">
+        <div class="column-hints">
+          <button data-col="0">1</button><button data-col="1">2</button><button data-col="2">3</button>
+          <button data-col="3">4</button><button data-col="4">5</button><button data-col="5">6</button>
+        </div>
+        <div class="tray" id="tray"></div>
+      </div>
+      <div class="side">
+        <div class="word-box">
+          <div class="word-label">YOUR WORD</div>
+          <div class="word-current" id="current-word">—</div>
+          <div class="word-points" id="word-points"></div>
+        </div>
+        <button id="forge-btn" class="big-btn">FORGE</button>
+        <button id="clear-btn" class="small-btn">Clear selection</button>
+        <div class="forged-list">
+          <div class="word-label">FORGED SO FAR</div>
+          <ul id="forged-words"></ul>
+        </div>
+      </div>
+    </div>
+    <p class="feedback" id="feedback">Drop a tile, then link tiles into a word.</p>
+  </section>
+
+  <!-- End screen -->
+  <section id="end-screen" class="panel hidden">
+    <h2 id="end-title">Round over</h2>
+    <p id="end-story" class="tagline"></p>
+    <div class="end-stats">
+      <div><span class="stat-num" id="end-score">0</span><span class="stat-label">points</span></div>
+      <div><span class="stat-num" id="end-words">0</span><span class="stat-label">words forged</span></div>
+      <div><span class="stat-num" id="end-best">—</span><span class="stat-label">best word</span></div>
+    </div>
+    <ul id="end-orders" class="end-orders"></ul>
+    <button id="again-btn" class="big-btn">PLAY AGAIN</button>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
